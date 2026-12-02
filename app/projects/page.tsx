@@ -8,7 +8,7 @@ export const metadata: Metadata = pageMetadata("Projects", "Security, CTF, mobil
 export default function ProjectsPage() {
   return (
     <>
-      <header className="page-header"><div className="site-shell"><p className="eyebrow">02 / PROJECTS</p><h1 className="page-title">Work built to solve concrete problems.</h1><p className="lede">Projects spanning CTF infrastructure, team coordination, Android development, and data systems.</p></div></header>
+      <header className="page-header"><div className="site-shell"><p className="path">~/projects</p><h1 className="page-title">Work built to solve concrete problems.</h1><p className="lede">Security tooling, CTF agents, market research, and the web and mobile apps I have built along the way.</p></div></header>
       <section className="section section-compact"><div className="site-shell"><ProjectList items={projects} /></div></section>
     </>
   );

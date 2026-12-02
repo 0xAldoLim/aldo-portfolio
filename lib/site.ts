@@ -34,11 +34,11 @@ export const siteConfig = {
 } as const;
 
 export const navItems = [
-  { number: "01", label: "About", href: "/about" },
-  { number: "02", label: "Projects", href: "/projects" },
-  { number: "03", label: "CTF", href: "/ctf" },
-  { number: "04", label: "Writeups", href: "/writeups" },
-  { number: "05", label: "Contact", href: "/contact" },
+  { label: "About", href: "/about" },
+  { label: "Projects", href: "/projects" },
+  { label: "CTF", href: "/ctf" },
+  { label: "Writeups", href: "/writeups" },
+  { label: "Contact", href: "/contact" },
 ] as const;
 
 export function absoluteUrl(path: string) {

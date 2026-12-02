@@ -8,7 +8,7 @@ test("homepage loads and main navigation works", async ({ page }) => {
   await expect(loader).toBeVisible();
   await expect(loader.locator(".pixel-dino")).toBeVisible();
   await expect(loader).toBeHidden({ timeout: 3000 });
-  await expect(page.getByRole("heading", { name: /ALDO LIM SAPUTRA/i })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: /Aldo Lim Saputra/i })).toBeAttached();
   await page.getByRole("navigation", { name: "Primary navigation" }).getByRole("link", { name: /Projects/ }).click();
   await expect(page).toHaveURL(/\/projects$/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Work built");
@@ -20,7 +20,7 @@ test("loader dinosaur jumps as the cactus reaches it", async ({ page }) => {
   const cactus = page.locator(".pixel-cactus");
   const startingDinosaur = await dinosaur.boundingBox();
   const startingCactus = await cactus.boundingBox();
-  await page.waitForTimeout(1900);
+  await page.waitForTimeout(1120);
   const jumpingDinosaur = await dinosaur.boundingBox();
   const approachingCactus = await cactus.boundingBox();
 
@@ -32,24 +32,25 @@ test("loader dinosaur jumps as the cactus reaches it", async ({ page }) => {
   expect(approachingCactus!.x).toBeLessThan(startingCactus!.x - 180);
 });
 
-test("hero wave animates when the page scrolls", async ({ page }) => {
+test("hex hero inspects a byte on hover", async ({ page }) => {
   await page.goto("/");
-  const canvas = page.locator("canvas.line-field");
-  await expect(canvas).toBeVisible();
-  const before = await canvas.evaluate((element) => (element as HTMLCanvasElement).toDataURL());
-  await page.mouse.wheel(0, 360);
-  await page.waitForTimeout(180);
-  const after = await canvas.evaluate((element) => (element as HTMLCanvasElement).toDataURL());
-  expect(after).not.toBe(before);
+  await expect(page.getByTestId("boot-loader")).toBeHidden({ timeout: 3000 });
+  const letter = page.locator(".hex-char").nth(2);
+  await letter.hover();
+  await expect(letter).toHaveClass(/is-active/);
+  await expect(page.locator(".hex-byte").nth(2)).toHaveClass(/is-active/);
+  await expect(page.locator(".hex-inspect")).toContainText("0x0002");
+  await expect(page.locator(".hex-inspect")).toContainText("01000100");
   await expect(page.getByRole("button", { name: "Open command palette" }).locator("svg")).toBeVisible();
   await expect(page.getByRole("button", { name: /^Theme:/ }).locator("svg")).toBeVisible();
 });
 
-test("motion background is present beyond the homepage", async ({ page }) => {
-  for (const route of ["/about", "/projects", "/ctf", "/writeups", "/contact"]) {
-    await page.goto(route);
-    await expect(page.locator(".site-background canvas.line-field")).toBeVisible();
-  }
+test("loader can be skipped with a key press", async ({ page }) => {
+  await page.goto("/");
+  const loader = page.getByTestId("boot-loader");
+  await expect(loader).toBeVisible();
+  await page.keyboard.press("Space");
+  await expect(loader).toBeHidden({ timeout: 600 });
 });
 
 test("mobile menu opens, allows page scrolling, and closes with Escape", async ({ page }) => {
@@ -107,7 +108,7 @@ test("project route and writeup archive render", async ({ page }) => {
 test("contact validation returns accessible inline errors", async ({ page }) => {
   await page.goto("/contact");
   await expect(page.getByText("Malaysia / Indonesia", { exact: true })).toBeVisible();
-  await page.getByRole("button", { name: "Send Message" }).click();
+  await page.getByRole("button", { name: "Send message" }).click();
   await expect(page.getByText("Check the highlighted fields.")).toBeVisible();
   await expect(page.locator("#name-error")).not.toBeEmpty();
 });
@@ -115,7 +116,7 @@ test("contact validation returns accessible inline errors", async ({ page }) => 
 test("custom 404 renders", async ({ page }) => {
   await page.goto("/missing-route-for-smoke-test");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("404: route not found");
-  await expect(page.getByRole("link", { name: "Return Home" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Return home" })).toBeVisible();
 });
 
 test("theme control cycles and persists", async ({ page }) => {

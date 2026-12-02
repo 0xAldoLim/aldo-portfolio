@@ -9,3 +9,8 @@
 - License: Chromium's BSD-style license at https://chromium.googlesource.com/chromium/src/+/main/LICENSE
 
 The portfolio uses the original dinosaur and large-cactus frames from that sprite. The loader timing and presentation are original to this project.
+
+## Fonts
+
+- Archivo by Omnibus-Type, licensed under the SIL Open Font License 1.1, bundled through `@fontsource-variable/archivo`.
+- JetBrains Mono by JetBrains, licensed under the SIL Open Font License 1.1, bundled through `@fontsource-variable/jetbrains-mono`.

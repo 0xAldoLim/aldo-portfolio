@@ -1,11 +1,25 @@
 # Aldo Lim Saputra Portfolio
 
-A production-ready Next.js portfolio for Aldo Lim Saputra. It presents cybersecurity interests, verified CTF placements, technical projects, experience, public writeups, and direct contact options in a responsive editorial interface.
+Source for [aldo-portfolio-psi.vercel.app](https://aldo-portfolio-psi.vercel.app), the personal site of Aldo Lim Saputra, a Computer Science (Cyber Security) student at Asia Pacific University and CTF player.
+
+The site covers:
+
+- **Projects**: case studies for security tooling, CTF agents, research tools and apps, with live details from GitHub.
+- **CTF results**: placements from jeopardy and attack-and-defense competitions, filterable by format and scope.
+- **Experience**: internships and training in IT and networking, SOC analysis and mobile development.
+- **Writeups**: CTF solutions published as MDX.
+- **Contact**: a contact form and direct links.
+
+## Design
+
+The home page is built around a hex editor. The name is shown as a byte dump, and pointing at a letter highlights its byte and shows its offset, hex and binary values. Every hover in the site reuses the editor's amber selection highlight. The site has light and dark themes, a command palette (`Ctrl K`), an interactive terminal and a skippable loader.
+
+Type is Archivo for text and headings, with JetBrains Mono for offsets, bytes and the terminal.
 
 ## Stack
 
 - Next.js App Router with strict TypeScript
-- Tailwind CSS 4 and a custom token-based design system
+- Tailwind CSS 4 with a hand-written token stylesheet
 - Motion for the command palette transition
 - Local MDX writeups with public-disclosure validation
 - Server-rendered, cached GitHub metadata with curated-data fallback
@@ -16,7 +30,7 @@ A production-ready Next.js portfolio for Aldo Lim Saputra. It presents cybersecu
 
 ## Local development
 
-Requires Node.js 20.9 or later.
+Requires Node.js 20.9 or later. The `engines` field pins Node 20 for Vercel.
 
 ```bash
 npm install

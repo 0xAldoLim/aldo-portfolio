@@ -18,5 +18,5 @@ export function VisitorCount() {
       .catch(() => undefined);
   }, []);
 
-  return <span className="visitor-count" aria-live="polite">{count === null ? "" : `${count.toLocaleString()} VISITS`}</span>;
+  return <span className="visitor-count" aria-live="polite">{count === null ? "" : `${count.toLocaleString()} visits`}</span>;
 }

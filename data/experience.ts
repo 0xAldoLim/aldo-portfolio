@@ -2,12 +2,25 @@ import type { Experience } from "@/types/portfolio";
 
 export const experience: readonly Experience[] = [
   {
-    organization: "PT Dermaga Perkasapratama",
-    role: "IT & Network Intern",
-    dates: "August 2026 - Present",
-    description: "Supporting day-to-day IT operations and gaining practical exposure to enterprise networking infrastructure.",
-    responsibilities: ["Troubleshoot workstations, devices, and printers", "Prepare and crimp LAN cabling for endpoint connectivity", "Support patch-panel connections and network endpoints", "Configure IP addresses and subnets under team guidance"],
-    technologies: ["LAN", "TCP/IP", "Workstation support", "Network infrastructure"],
+    organization: "PT Bayan Resources Tbk",
+    role: "IT and Network Engineer Intern",
+    dates: "August 2026 - December 2026",
+    description: "Supported day-to-day IT and network operations at the PT Dermaga Perkasapratama site, covering enterprise networking, end-user support, CCTV and wireless connectivity in an industrial environment.",
+    responsibilities: [
+      "Assisted with LAN cabling, IP addressing, subnet configuration and patch-panel connections",
+      "Maintained Ubiquiti NanoStation links and troubleshot PoE and CCTV systems",
+      "Set up fingerprint attendance systems and supported server infrastructure, including UPS installation",
+      "Troubleshot intranet connectivity with ping and tracert, and handled hardware, printer and remote-access support",
+    ],
+    technologies: ["MikroTik", "Fortinet", "Sophos", "FTTH and fiber optics", "Ubiquiti", "TCP/IP"],
+  },
+  {
+    organization: "Bank Mandiri Indonesia x Rakamin Academy",
+    role: "Project-Based Intern, Mobile Apps Developer",
+    dates: "June 2026 - July 2026",
+    description: "Built and tested mobile application features in a remote, Agile project-based internship.",
+    responsibilities: ["Developed Android and iOS features in Kotlin, including UI components and REST API integrations", "Implemented SQLite storage and wrote unit tests", "Managed commits and delivery through GitLab version control workflows"],
+    technologies: ["Kotlin", "Android", "REST APIs", "SQLite", "GitLab"],
   },
   {
     organization: "SOC Elite Programme - APU x Techforte",
@@ -16,14 +29,6 @@ export const experience: readonly Experience[] = [
     description: "Practiced security monitoring and incident documentation in a supervised SOC training environment.",
     responsibilities: ["Monitored suspicious logs and security events in the APU environment", "Investigated potential security anomalies", "Documented findings for SOC lead review", "Practiced incident escalation workflows"],
     technologies: ["Log analysis", "Incident reporting", "SOC operations"],
-  },
-  {
-    organization: "Bank Mandiri Indonesia x Rakamin Academy",
-    role: "Project-Based Intern, Mobile Apps Developer",
-    dates: "2026",
-    description: "Built Android application functionality in an Agile, project-based internship environment.",
-    responsibilities: ["Developed Kotlin application features with REST APIs", "Implemented SQLite-backed functionality", "Performed testing and debugging", "Used GitLab-based version control workflows"],
-    technologies: ["Kotlin", "Android", "REST APIs", "SQLite", "GitLab"],
   },
   {
     organization: "Persatuan Pelajar Indonesia Malaysia",

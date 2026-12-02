@@ -42,17 +42,19 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="site-shell header-inner">
-        <Link className="wordmark" href="/" aria-label="Aldo Lim Saputra, home">ALDO<span>_</span></Link>
+        <Link className="wordmark" href="/" aria-label="Aldo Lim Saputra, home">ALDO<span className="wordmark-caret">_</span></Link>
         <nav className="desktop-nav" aria-label="Primary navigation">
           {navItems.map((item) => (
             <Link key={item.href} className="nav-link" href={item.href} aria-current={isActive(pathname, item.href) ? "page" : undefined}>
-              <span className="nav-number">{item.number}</span><span>{item.label}</span>
+              <span className="marker-text">{item.label}</span>
             </Link>
           ))}
         </nav>
         <div className="header-controls">
-          <button type="button" className="icon-button" aria-label="Open command palette" title="Command palette" onClick={() => window.dispatchEvent(new Event("open-command-palette"))}>
+          <button type="button" className="search-button" aria-label="Open command palette" title="Search the site" onClick={() => window.dispatchEvent(new Event("open-command-palette"))}>
             <SearchIcon />
+            <span className="search-label">Search</span>
+            <kbd className="search-kbd">Ctrl K</kbd>
           </button>
           <ThemeControl />
           <button ref={triggerRef} type="button" className="menu-button" aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen((value) => !value)}>
@@ -66,7 +68,7 @@ export function SiteHeader() {
             <nav aria-label="Mobile navigation">
               {navItems.map((item) => (
                 <Link key={item.href} className="mobile-link" href={item.href} aria-current={isActive(pathname, item.href) ? "page" : undefined} onClick={() => setOpen(false)}>
-                  <span className="nav-number">{item.number}</span><span>{item.label}</span>
+                  <span>{item.label}</span>
                 </Link>
               ))}
             </nav>

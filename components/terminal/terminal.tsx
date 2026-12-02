@@ -13,7 +13,7 @@ const commandMap: Record<string, string | "links"> = {
   about: "Computer Science Cyber Security student at APU. CTF player, builder, and security learner based in Malaysia and Indonesia.",
   whoami: "Aldo Lim Saputra / Cyber Security Student / CTF Player / Malaysia + Indonesia",
   skills: "Security: reverse engineering, OSINT, threat intelligence, incident response, SOC operations, web security, and digital forensics.",
-  projects: "/projects: HackEd CTF Platform, Bingoo, Mandiri News, and MitraPulse.",
+  projects: "/projects: PRESTIGE, CTF Agent Skills, BybitFlow, HackEd CTF Platform, Bingoo, Pion, Ponke, and more.",
   ctf: "/ctf: competition placements, finals, and MVP recognition from 2025 to 2026.",
   writeups: "/writeups: CTF solutions and technical notes from completed events.",
   contact: "/contact: email, phone, LinkedIn, GitHub, and contact form.",
@@ -73,7 +73,7 @@ export function Terminal() {
 
   return (
     <div className="terminal" onClick={() => inputRef.current?.focus()}>
-      <div className="terminal-bar"><span>TERMINAL / PORTFOLIO</span><span>SESSION READY</span></div>
+      <div className="terminal-bar"><span className="terminal-dots" aria-hidden="true"><i /><i /><i /></span><span>aldo@portfolio: ~</span><span>Type help</span></div>
       <div className="terminal-screen" ref={screenRef} aria-live="polite" aria-label="Interactive portfolio terminal output">
         {entries.map((entry, index) => (
           <div className="terminal-line" key={`${entry.command}-${index}`}>

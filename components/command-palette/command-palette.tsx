@@ -15,8 +15,8 @@ const actions: Action[] = [
   ...projects.map((project) => ({ label: project.title, kind: "Project", href: `/projects/${project.slug}`, search: `${project.title} ${project.technologies.join(" ")}` })),
   ...ctfResults.map((event) => ({ label: `${event.event}: ${event.result}`, kind: "CTF", href: "/ctf", search: `${event.event} ${event.result} ${event.scope}` })),
   { label: "Send me an email", kind: "Contact", href: `mailto:${siteConfig.email}`, search: "contact email" },
-  { label: "GitHub / 0xAldoLim", kind: "Profile", href: siteConfig.github, search: "github code repositories" },
-  { label: "LinkedIn / aldo-lim", kind: "Profile", href: siteConfig.linkedin, search: "linkedin profile" },
+  { label: "GitHub: 0xAldoLim", kind: "Profile", href: siteConfig.github, search: "github code repositories" },
+  { label: "LinkedIn: aldo-lim", kind: "Profile", href: siteConfig.linkedin, search: "linkedin profile" },
 ];
 
 export function CommandPalette() {
@@ -123,7 +123,7 @@ export function CommandPalette() {
                 </button>
               )) : <p className="palette-empty">No matching destination.</p>}
             </div>
-            <div className="palette-help"><span>↑↓ SELECT / ENTER OPEN / ESC CLOSE</span><span>LOCAL NAVIGATION</span></div>
+            <div className="palette-help"><span><kbd>Up</kbd> <kbd>Down</kbd> to move, <kbd>Enter</kbd> to open, <kbd>Esc</kbd> to close</span><span>Ctrl K anywhere</span></div>
           </motion.div>
         </motion.div>
       ) : null}
