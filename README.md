@@ -1,113 +1,43 @@
-# Aldo Lim Saputra Portfolio
+# Aldo Lim Saputra
 
-Source for [aldo-portfolio-psi.vercel.app](https://aldo-portfolio-psi.vercel.app), the personal site of Aldo Lim Saputra, a Computer Science (Cyber Security) student at Asia Pacific University and CTF player.
+Source code for my personal site: **[aldo-portfolio-psi.vercel.app](https://aldo-portfolio-psi.vercel.app)**
 
-The site covers:
+I am a Computer Science (Cyber Security) student at Asia Pacific University and a CTF player focused on reverse engineering, forensics and OSINT. The site collects my projects, competition results and experience in one place.
 
-- **Projects**: case studies for security tooling, CTF agents, research tools and apps, with live details from GitHub.
+![The home page: the name shown as a hex dump, with the letter D selected and its byte details in the status bar](docs/images/home-dark.png)
+
+## What is on the site
+
+- **Projects**: case studies covering the problem, how it was built, key decisions and security considerations, with live repository details from GitHub.
 - **CTF results**: placements from jeopardy and attack-and-defense competitions, filterable by format and scope.
-- **Experience**: internships and training in IT and networking, SOC analysis and mobile development.
-- **Writeups**: CTF solutions published as MDX.
+- **Experience**: internships in IT and networking, SOC analysis and mobile development, plus certifications.
+- **Writeups**: CTF solutions and lessons learned.
 - **Contact**: a contact form and direct links.
 
 ## Design
 
-The home page is built around a hex editor. The name is shown as a byte dump, and pointing at a letter highlights its byte and shows its offset, hex and binary values. Every hover in the site reuses the editor's amber selection highlight. The site has light and dark themes, a command palette (`Ctrl K`), an interactive terminal and a skippable loader.
+The home page treats my name as a file in a hex editor: offsets on the left, bytes in the middle, the text on the right. Hover or tap a letter to select it and the status bar shows its offset, hex value and binary. The same amber selection highlight is used for every hover across the site, so links, buttons, project rows and the CTF scoreboard all feel like selecting bytes.
 
-Type is Archivo for text and headings, with JetBrains Mono for offsets, bytes and the terminal.
+| Light theme | CTF scoreboard | Mobile |
+| --- | --- | --- |
+| ![Home page in the light theme](docs/images/home-light.png) | ![CTF results shown as a scoreboard with large rank numbers](docs/images/ctf-dark.png) | ![Home page on a phone](docs/images/home-mobile.png) |
 
-## Stack
+Other details:
 
-- Next.js App Router with strict TypeScript
-- Tailwind CSS 4 with a hand-written token stylesheet
-- Motion for the command palette transition
-- Local MDX writeups with public-disclosure validation
-- Server-rendered, cached GitHub metadata with curated-data fallback
-- Resend contact delivery and optional Upstash rate limiting
-- Optional Upstash visitor count
-- Vercel Analytics
-- Playwright smoke and link tests
+- Light and dark themes that follow your device and remember your choice.
+- A command palette (`Ctrl K`) to jump to any page, project or result.
+- An interactive terminal with a few hidden commands.
+- A short loading screen that any key or tap skips.
+- Keyboard focus styles, reduced-motion support and layouts down to 320 pixels wide.
 
-## Local development
+Type is set in Archivo, using its wide styles for headings, with JetBrains Mono for offsets, bytes and the terminal.
 
-Requires Node.js 22. The `engines` field pins Node 22 for Vercel.
+## Built with
 
-```bash
-npm install
-cp .env.example .env.local
-npm run dev
-```
+Next.js and React with TypeScript, Tailwind CSS, MDX for writeups, the GitHub API for live project details, Resend for the contact form, and Playwright for end-to-end tests. Hosted on Vercel.
 
-Open `http://localhost:3000`.
+To run it yourself, see [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
-## Environment variables
+## Credits
 
-All integrations are optional. The site builds without credentials.
-
-- `NEXT_PUBLIC_SITE_URL`: canonical production URL, for example `https://aldo.example`
-- `GITHUB_TOKEN`: server-only token for higher GitHub API limits
-- `RESEND_API_KEY`: required for contact form delivery
-- `RESEND_FROM_EMAIL`: required Resend-verified sender identity, for example `Aldo Portfolio <contact@yourdomain.com>`
-- `UPSTASH_REDIS_REST_URL`: enables persistent contact rate limiting and visit counts
-- `UPSTASH_REDIS_REST_TOKEN`: companion Upstash REST credential
-
-Never expose the GitHub, Resend, or Upstash credentials through `NEXT_PUBLIC_` variables.
-
-### Enable the contact form
-
-1. Create a Resend account and API key.
-2. Add a domain in the Resend dashboard and complete its DNS verification.
-3. In Vercel, open Project Settings, then Environment Variables.
-4. Add `RESEND_API_KEY` and set `RESEND_FROM_EMAIL` to an address on the verified domain.
-5. Enable the variables for Production, Preview, and Development as needed, then redeploy.
-
-The destination remains `aldolimsaputra@gmail.com`, and replies are addressed to the visitor who submitted the form. If delivery is unavailable, the form displays the direct email address instead of reporting a false success.
-
-For initial testing only, Resend's `onboarding@resend.dev` sender can deliver to the email address associated with the Resend account. A verified domain is required before using the form as a production contact channel.
-
-## CV
-
-Place the real file at `Aldo-Lim-Saputra-CV.pdf` in the repository root. The production prebuild step copies it to `public/Aldo-Lim-Saputra-CV.pdf`. If no real PDF exists, the download control is hidden.
-
-## Writeups
-
-Place approved `.mdx` files in `content/writeups/`. Required frontmatter:
-
-```yaml
-title: Challenge title
-slug: challenge-title
-event: Event name
-year: 2026
-category: Reverse Engineering
-team: Optional team
-placement: Optional placement
-published: 2026-08-27
-summary: Concise public summary.
-tags:
-  - reverse-engineering
-difficulty: Optional difficulty
-disclosure: public
-```
-
-The filename must match the slug. Any missing, malformed, or non-public disclosure field fails the build instead of publishing uncertain material.
-
-## Validation
-
-```bash
-npm run audit:content
-npm run lint
-npm run build
-npm run test:install
-npm test
-```
-
-## Deploy to Vercel
-
-1. Push this repository to GitHub, GitLab, or Bitbucket.
-2. Import the repository in Vercel with the Next.js framework preset.
-3. Set `NEXT_PUBLIC_SITE_URL` to the final HTTPS domain.
-4. Add any optional server-side integration credentials in Project Settings, Environment Variables.
-5. Deploy. Vercel runs `npm run build`, including the CV sync check.
-6. After assigning a custom domain, update `NEXT_PUBLIC_SITE_URL` and redeploy so canonical, Open Graph, robots, and sitemap URLs match.
-
-No external credential is required for the core pages. Without Resend, the form explains that delivery is unavailable and points to direct email. Without Upstash, the numerical visitor count is omitted. Without GitHub access, local project content remains visible and live statistics are omitted.
+Fonts and the loading-screen sprite are credited in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
