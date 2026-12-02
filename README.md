@@ -30,7 +30,7 @@ Type is Archivo for text and headings, with JetBrains Mono for offsets, bytes an
 
 ## Local development
 
-Requires Node.js 20.9 or later. The `engines` field pins Node 20 for Vercel.
+Requires Node.js 22. The `engines` field pins Node 22 for Vercel.
 
 ```bash
 npm install
